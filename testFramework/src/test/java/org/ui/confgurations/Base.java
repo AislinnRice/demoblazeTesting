@@ -4,9 +4,11 @@ import io.github.cdimascio.dotenv.Dotenv;
 import org.openqa.selenium.*;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.FluentWait;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import java.time.Duration;
+import java.util.Objects;
 
 public class Base {
     protected static Dotenv dotenv;
@@ -49,6 +51,25 @@ public class Base {
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
         driver.manage().window().maximize();
 
+    }
+
+    protected void waitForPageToLoad() {
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+
+        wait.until(webDriver ->
+                Objects.equals(((JavascriptExecutor) webDriver)
+                        .executeScript("return document.readyState"), "complete"));
+    }
+
+    public void waitForPageAndElement(By locator) {
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(15));
+
+        // Wait for page load
+        wait.until(webDriver ->
+                Objects.equals(((JavascriptExecutor) webDriver)
+                        .executeScript("return document.readyState"), "complete"));
+
+        wait.until(ExpectedConditions.visibilityOfElementLocated(locator));
     }
 
 }
