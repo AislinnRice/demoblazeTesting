@@ -23,7 +23,7 @@ public class Product {
     @Override
     public String toString() {
         return "Product Name :" + name + '\'' +
-                "Price=" + price +  '\'' +
+                "Price=" + price + '\'' +
                 "Product Description=" + description + "]";
     }
 

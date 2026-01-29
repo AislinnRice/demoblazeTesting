@@ -1,4 +1,5 @@
 package org.ui.confgurations;
+
 import io.github.bonigarcia.wdm.WebDriverManager;
 import io.github.cdimascio.dotenv.Dotenv;
 import org.openqa.selenium.*;
@@ -7,6 +8,7 @@ import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.FluentWait;
 import org.openqa.selenium.support.ui.WebDriverWait;
+
 import java.time.Duration;
 import java.util.Objects;
 
@@ -16,14 +18,14 @@ public class Base {
 
 
     protected static WebDriver webDriver() {
-            if (driver == null) {
-                WebDriverManager.chromedriver().setup();
-                ChromeOptions options = new ChromeOptions();
-                options.setBinary("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome");
-                driver = new ChromeDriver(options);
-                driver.manage().window().maximize();
-            }
-            return driver;
+        if (driver == null) {
+            WebDriverManager.chromedriver().setup();
+            ChromeOptions options = new ChromeOptions();
+            options.setBinary("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome");
+            driver = new ChromeDriver(options);
+            driver.manage().window().maximize();
+        }
+        return driver;
     }
 
     protected static void quitDriver() {
@@ -43,7 +45,7 @@ public class Base {
                 .ignoring(NoSuchElementException.class);
     }
 
-    protected static void initialiseChromeDriver(){
+    protected static void initialiseChromeDriver() {
         WebDriverManager.chromedriver().setup();
         ChromeOptions options = new ChromeOptions();
         options.setBinary("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome");

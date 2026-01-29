@@ -12,7 +12,7 @@ Scenario: User manages items in the cart
   Then I verify the second Product Details
   And I add the product to the cart
   And I return to the Home Page
-  
+
   When I select the third Product
   Then I verify the third Product Details
   And I add the product to the cart

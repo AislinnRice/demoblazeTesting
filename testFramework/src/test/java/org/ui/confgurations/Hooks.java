@@ -6,17 +6,17 @@ import io.cucumber.java.Before;
 import io.github.cdimascio.dotenv.Dotenv;
 
 
-public class Hooks extends Base{
+public class Hooks extends Base {
 
     @Before
-    public static void beforeAllTest(){
+    public static void beforeAllTest() {
         dotenv = Dotenv.configure().ignoreIfMissing().load();
         initialiseChromeDriver();
         webDriver().get(dotenv.get("BASE_URL"));
     }
 
-    @After
-    public static void afterAllTest(){
+    // @After
+    public static void afterAllTest() {
         quitDriver();
     }
 }
